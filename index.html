@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Registration site for a college tech fest (learning project).">
+  <title>Circuit &amp; Code Fest — Registration (sample project)</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="brand">Circuit &amp; Code Fest <span class="brand-year">2027</span></p>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#register">Register</a></li>
+          <li><a href="#registrations">Registrations</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- ===================== EVENTS ===================== -->
+    <section id="events" aria-labelledby="events-heading">
+      <h1 id="events-heading">Events</h1>
+      <p class="muted">All event names and details on this page are fictional sample data.</p>
+      <ul id="event-list" class="event-grid"></ul>
+    </section>
+
+    <!-- ===================== REGISTRATION FORM ===================== -->
+    <section id="register" aria-labelledby="register-heading">
+      <h2 id="register-heading">Register</h2>
+
+      <div id="error-summary" class="error-summary" role="alert"></div>
+      <p id="form-status" class="form-status" role="status"></p>
+
+      <form id="registration-form" action="#" method="post">
+
+        <fieldset>
+          <legend>About you</legend>
+
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" type="text"
+                   autocomplete="name"
+                   required minlength="2" maxlength="60"
+                   aria-describedby="fullName-error">
+            <p id="fullName-error" class="error-text"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email"
+                   autocomplete="email"
+                   required maxlength="254"
+                   aria-describedby="email-error">
+            <p id="email-error" class="error-text"></p>
+          </div>
+
+          <div class="field">
+            <label for="mobile">Mobile number</label>
+            <input id="mobile" name="mobile" type="tel"
+                   inputmode="numeric"
+                   required maxlength="10" pattern="[6-9][0-9]{9}"
+                   aria-describedby="mobile-error">
+            <p id="mobile-error" class="error-text"></p>
+          </div>
+
+          <div class="field">
+            <label for="college">College</label>
+            <input id="college" name="college" type="text"
+                   required minlength="2" maxlength="120"
+                   aria-describedby="college-error">
+            <p id="college-error" class="error-text"></p>
+          </div>
+
+          <div class="field">
+            <label for="year">Year of study</label>
+            <select id="year" name="year" required aria-describedby="year-error">
+              <option value="">Choose year</option>
+              <option value="1">1st year</option>
+              <option value="2">2nd year</option>
+              <option value="3">3rd year</option>
+              <option value="4">4th year</option>
+            </select>
+            <p id="year-error" class="error-text"></p>
+          </div>
+
+          <div class="field">
+            <label for="branch">Branch</label>
+            <select id="branch" name="branch" required aria-describedby="branch-error">
+              <option value="">Choose branch</option>
+              <option value="CSE">Computer Science (CSE)</option>
+              <option value="IT">Information Technology (IT)</option>
+              <option value="ECE">Electronics &amp; Communication (ECE)</option>
+              <option value="EEE">Electrical &amp; Electronics (EEE)</option>
+              <option value="MECH">Mechanical</option>
+              <option value="CIVIL">Civil</option>
+              <option value="OTHER">Other</option>
+            </select>
+            <p id="branch-error" class="error-text"></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Event</legend>
+
+          <div class="field">
+            <label for="event">Event</label>
+            <select id="event" name="event" required aria-describedby="event-error">
+              <option value="">Choose an event</option>
+            </select>
+            <p id="event-error" class="error-text"></p>
+          </div>
+
+          <div id="team-section" hidden>
+            <div class="field">
+              <label for="teamSize">Team size (2 to 4)</label>
+              <input id="teamSize" name="teamSize" type="number"
+                     min="2" max="4" value="2"
+                     required disabled
+                     aria-describedby="teamSize-error">
+              <p id="teamSize-error" class="error-text"></p>
+            </div>
+
+            <div id="member-fields"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Extras</legend>
+
+          <fieldset>
+            <legend>T-shirt size</legend>
+            <label><input type="radio" id="tshirt-XS" name="tshirt" value="XS" required aria-describedby="tshirt-error"> XS</label>
+            <label><input type="radio" name="tshirt" value="S" aria-describedby="tshirt-error"> S</label>
+            <label><input type="radio" name="tshirt" value="M" aria-describedby="tshirt-error"> M</label>
+            <label><input type="radio" name="tshirt" value="L" aria-describedby="tshirt-error"> L</label>
+            <label><input type="radio" name="tshirt" value="XL" aria-describedby="tshirt-error"> XL</label>
+            <label><input type="radio" name="tshirt" value="XXL" aria-describedby="tshirt-error"> XXL</label>
+            <p id="tshirt-error" class="error-text"></p>
+          </fieldset>
+
+          <div class="field">
+            <label for="consent">
+              <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
+              I agree that the organisers may store these details for this fest.
+            </label>
+            <p id="consent-error" class="error-text"></p>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Register</button>
+          <button type="reset" class="btn">Clear form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================== REGISTRATIONS VIEW ===================== -->
+    <section id="registrations" aria-labelledby="registrations-heading">
+      <h2 id="registrations-heading">Registrations</h2>
+      <p class="muted">Stored only in this browser (localStorage). See GUIDE.md, "Where does the data actually go?".</p>
+
+      <div class="toolbar">
+        <div class="field">
+          <label for="search">Search by name or email</label>
+          <input type="search" id="search" placeholder="e.g. Asha or @example.com">
+        </div>
+
+        <div class="field">
+          <label for="filter-event">Filter by event</label>
+          <select id="filter-event">
+            <option value="">All events</option>
+          </select>
+        </div>
+
+        <button type="button" id="export-csv" class="btn">Export CSV</button>
+      </div>
+
+      <p id="registration-count" class="muted" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table id="registrations-table">
+          <caption class="visually-hidden">Saved registrations</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Mobile</th>
+              <th scope="col">Event</th>
+              <th scope="col">Team size</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="registrations-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built by [YOUR NAME] as a learning project. Plain HTML, CSS and JavaScript.</p>
+    </div>
+  </footer>
+</body>
+</html>
